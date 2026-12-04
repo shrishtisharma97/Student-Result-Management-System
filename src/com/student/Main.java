@@ -1,3 +1,4 @@
+
 package com.student;
 
 import javax.swing.*;
@@ -26,14 +27,12 @@ public class Main {
             header.setBackground(new Color(25, 45, 75));
             header.setPreferredSize(new Dimension(1000, 62));
 
-            JLabel heading = new JLabel(
-                "STUDENT RESULT MANAGEMENT SYSTEM"
-            );
+            JLabel heading = new JLabel("STUDENT RESULT MANAGEMENT SYSTEM");
             heading.setForeground(Color.WHITE);
             heading.setFont(new Font("Arial", Font.BOLD, 21));
             header.add(heading);
 
-            // SIDEBAR - compact buttons aligned at the top
+            // SIDEBAR
             JPanel sidebar = new JPanel();
             sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
             sidebar.setBackground(new Color(35, 55, 85));
@@ -85,7 +84,7 @@ public class Main {
             JLabel welcome = new JLabel("Dashboard Overview");
             welcome.setFont(new Font("Arial", Font.BOLD, 26));
 
-            // COMPACT DASHBOARD STATISTIC CARDS
+            // STATISTIC CARDS
             JPanel cardsPanel = new JPanel(new GridLayout(1, 3, 18, 0));
             cardsPanel.setBackground(new Color(245, 247, 250));
             cardsPanel.setPreferredSize(new Dimension(800, 175));
@@ -97,12 +96,15 @@ public class Main {
                 BorderFactory.createLineBorder(new Color(205, 222, 245)),
                 BorderFactory.createEmptyBorder(18, 12, 18, 12)
             ));
+
             JLabel totalNumber = new JLabel("0", JLabel.CENTER);
             totalNumber.setFont(new Font("Arial", Font.BOLD, 34));
             totalNumber.setForeground(new Color(38, 83, 145));
+
             JLabel totalText = new JLabel("TOTAL STUDENTS", JLabel.CENTER);
             totalText.setFont(new Font("Arial", Font.BOLD, 13));
             totalText.setForeground(new Color(65, 78, 96));
+
             totalCard.add(totalNumber, BorderLayout.CENTER);
             totalCard.add(totalText, BorderLayout.SOUTH);
 
@@ -112,12 +114,15 @@ public class Main {
                 BorderFactory.createLineBorder(new Color(198, 230, 207)),
                 BorderFactory.createEmptyBorder(18, 12, 18, 12)
             ));
+
             JLabel passedNumber = new JLabel("0", JLabel.CENTER);
             passedNumber.setFont(new Font("Arial", Font.BOLD, 34));
             passedNumber.setForeground(new Color(37, 125, 69));
+
             JLabel passedText = new JLabel("PASSED", JLabel.CENTER);
             passedText.setFont(new Font("Arial", Font.BOLD, 13));
             passedText.setForeground(new Color(65, 78, 96));
+
             passedCard.add(passedNumber, BorderLayout.CENTER);
             passedCard.add(passedText, BorderLayout.SOUTH);
 
@@ -127,12 +132,15 @@ public class Main {
                 BorderFactory.createLineBorder(new Color(245, 205, 205)),
                 BorderFactory.createEmptyBorder(18, 12, 18, 12)
             ));
+
             JLabel failedNumber = new JLabel("0", JLabel.CENTER);
             failedNumber.setFont(new Font("Arial", Font.BOLD, 34));
             failedNumber.setForeground(new Color(175, 65, 65));
+
             JLabel failedText = new JLabel("FAILED", JLabel.CENTER);
             failedText.setFont(new Font("Arial", Font.BOLD, 13));
             failedText.setForeground(new Color(65, 78, 96));
+
             failedCard.add(failedNumber, BorderLayout.CENTER);
             failedCard.add(failedText, BorderLayout.SOUTH);
 
@@ -140,7 +148,7 @@ public class Main {
             cardsPanel.add(passedCard);
             cardsPanel.add(failedCard);
 
-            // DASHBOARD QUICK SUMMARY
+            // QUICK OVERVIEW
             JPanel summaryPanel = new JPanel();
             summaryPanel.setLayout(new BoxLayout(summaryPanel, BoxLayout.Y_AXIS));
             summaryPanel.setBackground(Color.WHITE);
@@ -155,9 +163,11 @@ public class Main {
             JLabel summaryHeading = new JLabel("Quick Overview");
             summaryHeading.setFont(new Font("Arial", Font.BOLD, 17));
             summaryHeading.setForeground(new Color(40, 55, 75));
+
             JLabel passRateLabel = new JLabel("Pass Percentage: 0.00%");
             passRateLabel.setFont(new Font("Arial", Font.PLAIN, 13));
             passRateLabel.setForeground(new Color(75, 85, 100));
+
             JProgressBar passRateBar = new JProgressBar(0, 100);
             passRateBar.setValue(0);
             passRateBar.setStringPainted(false);
@@ -165,25 +175,27 @@ public class Main {
             passRateBar.setBackground(new Color(232, 237, 242));
             passRateBar.setPreferredSize(new Dimension(500, 12));
             passRateBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 12));
+
             summaryPanel.add(summaryHeading);
             summaryPanel.add(Box.createVerticalStrut(12));
             summaryPanel.add(passRateLabel);
             summaryPanel.add(Box.createVerticalStrut(8));
             summaryPanel.add(passRateBar);
 
-            // LOAD LIVE DASHBOARD STATISTICS
+            // LOAD DASHBOARD STATISTICS
             Runnable loadDashboardStats = () -> {
+
                 String sql = "SELECT "
                     + "(SELECT COUNT(*) FROM students) AS total_students, "
                     + "(SELECT COUNT(*) FROM ( "
-                    + "    SELECT student_id FROM marks GROUP BY student_id "
-                    + "    HAVING SUM(CASE WHEN obtained_marks * 100 < total_marks * 33 "
-                    + "    THEN 1 ELSE 0 END) = 0 "
+                    + "SELECT student_id FROM marks GROUP BY student_id "
+                    + "HAVING SUM(CASE WHEN obtained_marks * 100 < total_marks * 33 "
+                    + "THEN 1 ELSE 0 END) = 0 "
                     + ") AS passed_list) AS passed_students, "
                     + "(SELECT COUNT(*) FROM ( "
-                    + "    SELECT student_id FROM marks GROUP BY student_id "
-                    + "    HAVING SUM(CASE WHEN obtained_marks * 100 < total_marks * 33 "
-                    + "    THEN 1 ELSE 0 END) > 0 "
+                    + "SELECT student_id FROM marks GROUP BY student_id "
+                    + "HAVING SUM(CASE WHEN obtained_marks * 100 < total_marks * 33 "
+                    + "THEN 1 ELSE 0 END) > 0 "
                     + ") AS failed_list) AS failed_students";
 
                 try (
@@ -195,6 +207,7 @@ public class Main {
                         int total = rs.getInt("total_students");
                         int passed = rs.getInt("passed_students");
                         int failed = rs.getInt("failed_students");
+
                         totalNumber.setText(String.valueOf(total));
                         passedNumber.setText(String.valueOf(passed));
                         failedNumber.setText(String.valueOf(failed));
@@ -202,6 +215,7 @@ public class Main {
                         int studentsWithResults = passed + failed;
                         double passRate = studentsWithResults == 0
                             ? 0.0 : (passed * 100.0) / studentsWithResults;
+
                         passRateLabel.setText(
                             "Pass Percentage: " + String.format("%.2f%%", passRate)
                             + "  (students with marks)"
@@ -221,12 +235,12 @@ public class Main {
             dashboardBody.add(cardsPanel);
             dashboardBody.add(Box.createVerticalStrut(24));
 
-            // CENTER QUICK OVERVIEW HORIZONTALLY
             JPanel overviewWrapper = new JPanel(new GridBagLayout());
             overviewWrapper.setBackground(new Color(245, 247, 250));
             overviewWrapper.setAlignmentX(Component.CENTER_ALIGNMENT);
             overviewWrapper.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
             overviewWrapper.add(summaryPanel, new GridBagConstraints());
+
             dashboardBody.add(overviewWrapper);
 
             dashboardPanel.add(welcome, BorderLayout.NORTH);
@@ -252,8 +266,7 @@ public class Main {
             JTextField emailField = new JTextField(20);
 
             String[] courses = {
-                "Select Course", "BCA", "MCA",
-                "BBA", "MBA", "B.Tech"
+                "Select Course", "BCA", "MCA", "BBA", "MBA", "B.Tech"
             };
 
             JComboBox<String> courseBox = new JComboBox<>(courses);
@@ -290,12 +303,9 @@ public class Main {
                 String course = (String) courseBox.getSelectedItem();
 
                 if (name.isEmpty() || roll.isEmpty()
-                    || email.isEmpty()
-                    || courseBox.getSelectedIndex() == 0) {
+                    || email.isEmpty() || courseBox.getSelectedIndex() == 0) {
 
-                    JOptionPane.showMessageDialog(
-                        frame, "Please fill all fields!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please fill all fields!");
 
                 } else if (!roll.matches("\\d+")) {
 
@@ -314,14 +324,12 @@ public class Main {
                 } else {
 
                     String sql = "INSERT INTO students "
-                        + "(name, roll_number, email, course) "
-                        + "VALUES (?, ?, ?, ?)";
+                        + "(name, roll_number, email, course) VALUES (?, ?, ?, ?)";
 
                     try (
                         Connection con = DatabaseConnection.getConnection();
                         PreparedStatement ps = con.prepareStatement(sql)
                     ) {
-
                         ps.setString(1, name);
                         ps.setString(2, roll);
                         ps.setString(3, email);
@@ -330,7 +338,6 @@ public class Main {
                         int rows = ps.executeUpdate();
 
                         if (rows > 0) {
-
                             JOptionPane.showMessageDialog(
                                 frame, "Student Saved Successfully!"
                             );
@@ -342,15 +349,13 @@ public class Main {
                         }
 
                     } catch (SQLException ex) {
-
                         if ("23000".equals(ex.getSQLState())) {
                             JOptionPane.showMessageDialog(
                                 frame, "This Roll Number already exists!"
                             );
                         } else {
                             JOptionPane.showMessageDialog(
-                                frame,
-                                "Database Error: " + ex.getMessage()
+                                frame, "Database Error: " + ex.getMessage()
                             );
                         }
                     }
@@ -368,8 +373,7 @@ public class Main {
             viewHeading.setFont(new Font("Arial", Font.BOLD, 26));
 
             String[] columns = {
-                "ID", "Name", "Roll Number",
-                "Email", "Course", "Created At"
+                "ID", "Name", "Roll Number", "Email", "Course", "Created At"
             };
 
             DefaultTableModel model = new DefaultTableModel(columns, 0) {
@@ -398,17 +402,15 @@ public class Main {
 
                 model.setRowCount(0);
 
-                String sql = "SELECT id, name, roll_number, "
-                    + "email, course, created_at FROM students";
+                String sql = "SELECT id, name, roll_number, email, course, created_at "
+                    + "FROM students";
 
                 try (
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql);
                     ResultSet rs = ps.executeQuery()
                 ) {
-
                     while (rs.next()) {
-
                         Object[] row = {
                             rs.getInt("id"),
                             rs.getString("name"),
@@ -417,12 +419,9 @@ public class Main {
                             rs.getString("course"),
                             rs.getTimestamp("created_at")
                         };
-
                         model.addRow(row);
                     }
-
                 } catch (SQLException ex) {
-
                     JOptionPane.showMessageDialog(
                         frame, "Database Error: " + ex.getMessage()
                     );
@@ -492,31 +491,23 @@ public class Main {
                 String roll = searchRollField.getText().trim();
 
                 if (roll.isEmpty()) {
-                    JOptionPane.showMessageDialog(
-                        frame, "Please enter Roll Number!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please enter Roll Number!");
                     return;
                 }
 
-                String sql = "SELECT name, email, course "
-                    + "FROM students WHERE roll_number = ?";
+                String sql = "SELECT name, email, course FROM students WHERE roll_number = ?";
 
                 try (
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setString(1, roll);
 
                     try (ResultSet rs = ps.executeQuery()) {
-
                         if (rs.next()) {
-
                             editNameField.setText(rs.getString("name"));
                             editEmailField.setText(rs.getString("email"));
-                            editCourseBox.setSelectedItem(
-                                rs.getString("course")
-                            );
+                            editCourseBox.setSelectedItem(rs.getString("course"));
 
                             selectedRoll[0] = roll;
                             updateButton.setEnabled(true);
@@ -524,21 +515,16 @@ public class Main {
                             JOptionPane.showMessageDialog(
                                 frame, "Student Found Successfully!"
                             );
-
                         } else {
-
                             selectedRoll[0] = null;
                             updateButton.setEnabled(false);
                             editNameField.setText("");
                             editEmailField.setText("");
                             editCourseBox.setSelectedIndex(0);
 
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Not Found!"
-                            );
+                            JOptionPane.showMessageDialog(frame, "Student Not Found!");
                         }
                     }
-
                 } catch (SQLException ex) {
                     JOptionPane.showMessageDialog(
                         frame, "Database Error: " + ex.getMessage()
@@ -562,30 +548,24 @@ public class Main {
 
                 if (name.isEmpty() || email.isEmpty()
                     || editCourseBox.getSelectedIndex() == 0) {
-
-                    JOptionPane.showMessageDialog(
-                        frame, "Please fill all fields!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please fill all fields!");
                     return;
                 }
 
                 if (!email.matches(
                     "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
                 )) {
-                    JOptionPane.showMessageDialog(
-                        frame, "Please enter a valid email!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please enter a valid email!");
                     return;
                 }
 
-                String sql = "UPDATE students SET name = ?, "
-                    + "email = ?, course = ? WHERE roll_number = ?";
+                String sql = "UPDATE students SET name = ?, email = ?, course = ? "
+                    + "WHERE roll_number = ?";
 
                 try (
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setString(1, name);
                     ps.setString(2, email);
                     ps.setString(3, course);
@@ -594,7 +574,6 @@ public class Main {
                     int rows = ps.executeUpdate();
 
                     if (rows > 0) {
-
                         JOptionPane.showMessageDialog(
                             frame, "Student Updated Successfully!"
                         );
@@ -605,11 +584,8 @@ public class Main {
                         searchRollField.setText("");
                         selectedRoll[0] = null;
                         updateButton.setEnabled(false);
-
                     } else {
-                        JOptionPane.showMessageDialog(
-                            frame, "Student Update Failed!"
-                        );
+                        JOptionPane.showMessageDialog(frame, "Student Update Failed!");
                     }
 
                 } catch (SQLException ex) {
@@ -652,13 +628,10 @@ public class Main {
 
             detailsPanel.add(new JLabel("Student Name:"));
             detailsPanel.add(deleteNameValue);
-
             detailsPanel.add(new JLabel("Roll Number:"));
             detailsPanel.add(deleteRollValue);
-
             detailsPanel.add(new JLabel("Email:"));
             detailsPanel.add(deleteEmailValue);
-
             detailsPanel.add(new JLabel("Course:"));
             detailsPanel.add(deleteCourseValue);
 
@@ -689,10 +662,16 @@ public class Main {
 
                 String roll = deleteRollField.getText().trim();
 
+                // Clear any previously selected student
+                deleteSelectedRoll[0] = null;
+                deleteButton.setEnabled(false);
+                deleteNameValue.setText("-");
+                deleteRollValue.setText("-");
+                deleteEmailValue.setText("-");
+                deleteCourseValue.setText("-");
+
                 if (roll.isEmpty()) {
-                    JOptionPane.showMessageDialog(
-                        frame, "Please enter Roll Number!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please enter Roll Number!");
                     return;
                 }
 
@@ -703,17 +682,12 @@ public class Main {
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setString(1, roll);
 
                     try (ResultSet rs = ps.executeQuery()) {
-
                         if (rs.next()) {
-
                             deleteNameValue.setText(rs.getString("name"));
-                            deleteRollValue.setText(
-                                rs.getString("roll_number")
-                            );
+                            deleteRollValue.setText(rs.getString("roll_number"));
                             deleteEmailValue.setText(rs.getString("email"));
                             deleteCourseValue.setText(rs.getString("course"));
 
@@ -723,20 +697,8 @@ public class Main {
                             JOptionPane.showMessageDialog(
                                 frame, "Student Found Successfully!"
                             );
-
                         } else {
-
-                            deleteSelectedRoll[0] = null;
-                            deleteButton.setEnabled(false);
-
-                            deleteNameValue.setText("-");
-                            deleteRollValue.setText("-");
-                            deleteEmailValue.setText("-");
-                            deleteCourseValue.setText("-");
-
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Not Found!"
-                            );
+                            JOptionPane.showMessageDialog(frame, "Student Not Found!");
                         }
                     }
 
@@ -747,7 +709,7 @@ public class Main {
                 }
             });
 
-            // DELETE STUDENT FROM DATABASE
+            // DELETE STUDENT AND ITS MARKS - TRANSACTION
             deleteButton.addActionListener(e -> {
 
                 if (deleteSelectedRoll[0] == null) {
@@ -759,54 +721,118 @@ public class Main {
 
                 int choice = JOptionPane.showConfirmDialog(
                     frame,
-                    "Are you sure you want to delete this student?",
+                    "Are you sure you want to delete this student?\n"
+                        + "All marks belonging to this student will also be deleted.",
                     "Confirm Delete",
                     JOptionPane.YES_NO_OPTION,
                     JOptionPane.WARNING_MESSAGE
                 );
 
-                if (choice == JOptionPane.YES_OPTION) {
+                if (choice != JOptionPane.YES_OPTION) {
+                    return;
+                }
 
-                    String sql = "DELETE FROM students "
-                        + "WHERE roll_number = ?";
+                Connection con = null;
 
-                    try (
-                        Connection con = DatabaseConnection.getConnection();
-                        PreparedStatement ps = con.prepareStatement(sql)
-                    ) {
+                try {
+                    con = DatabaseConnection.getConnection();
+                    con.setAutoCommit(false);
 
-                        ps.setString(1, deleteSelectedRoll[0]);
+                    int studentId = -1;
 
-                        int rows = ps.executeUpdate();
+                    // Find and lock the student record
+                    String findSql = "SELECT id FROM students "
+                        + "WHERE roll_number = ? FOR UPDATE";
 
-                        if (rows > 0) {
+                    try (PreparedStatement findPs = con.prepareStatement(findSql)) {
+                        findPs.setString(1, deleteSelectedRoll[0]);
 
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Deleted Successfully!"
-                            );
-
-                            deleteRollField.setText("");
-                            deleteNameValue.setText("-");
-                            deleteRollValue.setText("-");
-                            deleteEmailValue.setText("-");
-                            deleteCourseValue.setText("-");
-
-                            deleteSelectedRoll[0] = null;
-                            deleteButton.setEnabled(false);
-
-                            // Refresh View Students Table
-                            loadStudents.run();
-
-                        } else {
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Delete Failed!"
-                            );
+                        try (ResultSet rs = findPs.executeQuery()) {
+                            if (rs.next()) {
+                                studentId = rs.getInt("id");
+                            }
                         }
+                    }
 
-                    } catch (SQLException ex) {
+                    if (studentId == -1) {
+                        con.rollback();
                         JOptionPane.showMessageDialog(
-                            frame, "Database Error: " + ex.getMessage()
+                            frame, "Student no longer exists!"
                         );
+                        return;
+                    }
+
+                    // Delete all marks of this student first
+                    String deleteMarksSql = "DELETE FROM marks WHERE student_id = ?";
+
+                    try (PreparedStatement marksPs =
+                        con.prepareStatement(deleteMarksSql)) {
+
+                        marksPs.setInt(1, studentId);
+                        marksPs.executeUpdate();
+                    }
+
+                    // Now delete the student
+                    String deleteStudentSql = "DELETE FROM students WHERE id = ?";
+
+                    int rows;
+
+                    try (PreparedStatement studentPs =
+                        con.prepareStatement(deleteStudentSql)) {
+
+                        studentPs.setInt(1, studentId);
+                        rows = studentPs.executeUpdate();
+                    }
+
+                    if (rows > 0) {
+                        con.commit();
+
+                        JOptionPane.showMessageDialog(
+                            frame, "Student and associated marks deleted successfully!"
+                        );
+
+                        deleteRollField.setText("");
+                        deleteNameValue.setText("-");
+                        deleteRollValue.setText("-");
+                        deleteEmailValue.setText("-");
+                        deleteCourseValue.setText("-");
+
+                        deleteSelectedRoll[0] = null;
+                        deleteButton.setEnabled(false);
+
+                        // Refresh student list and dashboard
+                        loadStudents.run();
+                        loadDashboardStats.run();
+
+                    } else {
+                        con.rollback();
+                        JOptionPane.showMessageDialog(
+                            frame, "Student Delete Failed!"
+                        );
+                    }
+
+                } catch (SQLException ex) {
+
+                    if (con != null) {
+                        try {
+                            con.rollback();
+                        } catch (SQLException rollbackEx) {
+                            ex.addSuppressed(rollbackEx);
+                        }
+                    }
+
+                    JOptionPane.showMessageDialog(
+                        frame, "Database Error: " + ex.getMessage()
+                    );
+
+                } finally {
+                    if (con != null) {
+                        try {
+                            con.setAutoCommit(true);
+                            con.close();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
                     }
                 }
             });
@@ -833,7 +859,9 @@ public class Main {
             JLabel marksStudentName = new JLabel("Student: -");
             JLabel marksStudentCourse = new JLabel("Course: -");
 
-            JPanel marksStudentInfo = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 8));
+            JPanel marksStudentInfo = new JPanel(
+                new FlowLayout(FlowLayout.LEFT, 25, 8)
+            );
             marksStudentInfo.setBackground(new Color(245, 247, 250));
             marksStudentInfo.add(marksStudentName);
             marksStudentInfo.add(marksStudentCourse);
@@ -866,9 +894,11 @@ public class Main {
             JTextField subjectField = new JTextField();
             JTextField totalMarksField = new JTextField();
             JTextField obtainedMarksField = new JTextField();
+
             JButton saveMarksButton = new JButton("Save Marks");
             JButton updateMarksButton = new JButton("Update Selected");
             JButton deleteMarksButton = new JButton("Delete Selected");
+
             saveMarksButton.setEnabled(false);
             updateMarksButton.setEnabled(false);
             deleteMarksButton.setEnabled(false);
@@ -901,15 +931,20 @@ public class Main {
             final int[] selectedStudentId = {-1};
             final String[] selectedSubject = {null};
 
-            // SELECT A MARKS ROW TO EDIT OR DELETE
+            // SELECT A MARKS ROW
             marksTable.getSelectionModel().addListSelectionListener(e -> {
                 if (!e.getValueIsAdjusting()) {
                     int row = marksTable.getSelectedRow();
+
                     if (row >= 0) {
                         selectedSubject[0] = marksModel.getValueAt(row, 0).toString();
                         subjectField.setText(selectedSubject[0]);
-                        totalMarksField.setText(marksModel.getValueAt(row, 1).toString());
-                        obtainedMarksField.setText(marksModel.getValueAt(row, 2).toString());
+                        totalMarksField.setText(
+                            marksModel.getValueAt(row, 1).toString()
+                        );
+                        obtainedMarksField.setText(
+                            marksModel.getValueAt(row, 2).toString()
+                        );
                         updateMarksButton.setEnabled(true);
                         deleteMarksButton.setEnabled(true);
                     } else {
@@ -920,7 +955,7 @@ public class Main {
                 }
             });
 
-            // LOAD MARKS FOR SELECTED STUDENT
+            // LOAD MARKS
             Runnable loadStudentMarks = () -> {
 
                 marksModel.setRowCount(0);
@@ -942,7 +977,6 @@ public class Main {
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setInt(1, selectedStudentId[0]);
 
                     try (ResultSet rs = ps.executeQuery()) {
@@ -955,7 +989,6 @@ public class Main {
                             marksModel.addRow(row);
                         }
                     }
-
                 } catch (SQLException ex) {
                     JOptionPane.showMessageDialog(
                         frame, "Database Error: " + ex.getMessage()
@@ -967,6 +1000,7 @@ public class Main {
             marksSearchButton.addActionListener(e -> {
 
                 String roll = marksRollField.getText().trim();
+
                 selectedStudentId[0] = -1;
                 selectedSubject[0] = null;
                 saveMarksButton.setEnabled(false);
@@ -977,20 +1011,16 @@ public class Main {
                 marksStudentCourse.setText("Course: -");
 
                 if (roll.isEmpty()) {
-                    JOptionPane.showMessageDialog(
-                        frame, "Please enter Roll Number!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please enter Roll Number!");
                     return;
                 }
 
-                String sql = "SELECT id, name, course FROM students "
-                    + "WHERE roll_number = ?";
+                String sql = "SELECT id, name, course FROM students WHERE roll_number = ?";
 
                 try (
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setString(1, roll);
 
                     try (ResultSet rs = ps.executeQuery()) {
@@ -1002,6 +1032,7 @@ public class Main {
                             marksStudentCourse.setText(
                                 "Course: " + rs.getString("course")
                             );
+
                             saveMarksButton.setEnabled(true);
                             loadStudentMarks.run();
 
@@ -1009,12 +1040,9 @@ public class Main {
                                 frame, "Student Found Successfully!"
                             );
                         } else {
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Not Found!"
-                            );
+                            JOptionPane.showMessageDialog(frame, "Student Not Found!");
                         }
                     }
-
                 } catch (SQLException ex) {
                     JOptionPane.showMessageDialog(
                         frame, "Database Error: " + ex.getMessage()
@@ -1022,7 +1050,7 @@ public class Main {
                 }
             });
 
-            // SAVE MARKS IN DATABASE
+            // SAVE MARKS
             saveMarksButton.addActionListener(e -> {
 
                 if (selectedStudentId[0] == -1) {
@@ -1077,7 +1105,6 @@ public class Main {
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
                 ) {
-
                     ps.setInt(1, selectedStudentId[0]);
                     ps.setString(2, subject);
                     ps.setInt(3, totalMarks);
@@ -1112,8 +1139,11 @@ public class Main {
 
             // UPDATE SELECTED SUBJECT MARKS
             updateMarksButton.addActionListener(e -> {
+
                 if (selectedStudentId[0] == -1 || selectedSubject[0] == null) {
-                    JOptionPane.showMessageDialog(frame, "Please select a marks row first!");
+                    JOptionPane.showMessageDialog(
+                        frame, "Please select a marks row first!"
+                    );
                     return;
                 }
 
@@ -1121,24 +1151,32 @@ public class Main {
                 String updatedTotalText = totalMarksField.getText().trim();
                 String obtainedText = obtainedMarksField.getText().trim();
 
-                if (newSubject.isEmpty() || updatedTotalText.isEmpty() || obtainedText.isEmpty()) {
+                if (newSubject.isEmpty() || updatedTotalText.isEmpty()
+                    || obtainedText.isEmpty()) {
                     JOptionPane.showMessageDialog(frame, "Please fill all marks fields!");
                     return;
                 }
+
                 if (!updatedTotalText.matches("\\d+") || !obtainedText.matches("\\d+")) {
-                    JOptionPane.showMessageDialog(frame, "Marks must contain numbers only!");
+                    JOptionPane.showMessageDialog(
+                        frame, "Marks must contain numbers only!"
+                    );
                     return;
                 }
 
                 int total = Integer.parseInt(updatedTotalText);
                 int obtained = Integer.parseInt(obtainedText);
+
                 if (total <= 0 || obtained < 0 || obtained > total) {
-                    JOptionPane.showMessageDialog(frame, "Enter valid marks. Obtained marks cannot exceed total marks.");
+                    JOptionPane.showMessageDialog(
+                        frame, "Enter valid marks. Obtained marks cannot exceed total marks."
+                    );
                     return;
                 }
 
-                String sql = "UPDATE marks SET subject = ?, total_marks = ?, obtained_marks = ? "
-                    + "WHERE student_id = ? AND subject = ?";
+                String sql = "UPDATE marks SET subject = ?, total_marks = ?, "
+                    + "obtained_marks = ? WHERE student_id = ? AND subject = ?";
+
                 try (
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement ps = con.prepareStatement(sql)
@@ -1150,25 +1188,36 @@ public class Main {
                     ps.setString(5, selectedSubject[0]);
 
                     int rows = ps.executeUpdate();
+
                     if (rows > 0) {
-                        JOptionPane.showMessageDialog(frame, "Marks Updated Successfully!");
+                        JOptionPane.showMessageDialog(
+                            frame, "Marks Updated Successfully!"
+                        );
                         loadStudentMarks.run();
                     } else {
                         JOptionPane.showMessageDialog(frame, "Marks Update Failed!");
                     }
+
                 } catch (SQLException ex) {
                     if ("23000".equals(ex.getSQLState())) {
-                        JOptionPane.showMessageDialog(frame, "This subject already exists for this student!");
+                        JOptionPane.showMessageDialog(
+                            frame, "This subject already exists for this student!"
+                        );
                     } else {
-                        JOptionPane.showMessageDialog(frame, "Database Error: " + ex.getMessage());
+                        JOptionPane.showMessageDialog(
+                            frame, "Database Error: " + ex.getMessage()
+                        );
                     }
                 }
             });
 
             // DELETE SELECTED SUBJECT MARKS
             deleteMarksButton.addActionListener(e -> {
+
                 if (selectedStudentId[0] == -1 || selectedSubject[0] == null) {
-                    JOptionPane.showMessageDialog(frame, "Please select a marks row first!");
+                    JOptionPane.showMessageDialog(
+                        frame, "Please select a marks row first!"
+                    );
                     return;
                 }
 
@@ -1181,22 +1230,31 @@ public class Main {
                 );
 
                 if (choice == JOptionPane.YES_OPTION) {
+
                     String sql = "DELETE FROM marks WHERE student_id = ? AND subject = ?";
+
                     try (
                         Connection con = DatabaseConnection.getConnection();
                         PreparedStatement ps = con.prepareStatement(sql)
                     ) {
                         ps.setInt(1, selectedStudentId[0]);
                         ps.setString(2, selectedSubject[0]);
+
                         int rows = ps.executeUpdate();
+
                         if (rows > 0) {
-                            JOptionPane.showMessageDialog(frame, "Marks Deleted Successfully!");
+                            JOptionPane.showMessageDialog(
+                                frame, "Marks Deleted Successfully!"
+                            );
                             loadStudentMarks.run();
                         } else {
                             JOptionPane.showMessageDialog(frame, "Marks Delete Failed!");
                         }
+
                     } catch (SQLException ex) {
-                        JOptionPane.showMessageDialog(frame, "Database Error: " + ex.getMessage());
+                        JOptionPane.showMessageDialog(
+                            frame, "Database Error: " + ex.getMessage()
+                        );
                     }
                 }
             });
@@ -1263,16 +1321,20 @@ public class Main {
             resultTotals.setFont(new Font("Arial", Font.BOLD, 16));
 
             final String[] marksheetContent = {null};
+
             JButton printMarksheetButton = new JButton("Print Marksheet");
             printMarksheetButton.setEnabled(false);
 
-            JPanel resultBottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 8));
+            JPanel resultBottomPanel = new JPanel(
+                new FlowLayout(FlowLayout.LEFT, 15, 8)
+            );
             resultBottomPanel.setBackground(new Color(245, 247, 250));
             resultBottomPanel.add(resultTotals);
             resultBottomPanel.add(printMarksheetButton);
 
-            // PRINT STUDENT MARKSHEET
+            // PRINT MARKSHEET
             printMarksheetButton.addActionListener(e -> {
+
                 if (marksheetContent[0] == null) {
                     JOptionPane.showMessageDialog(
                         frame, "Please search a student with available marks first!"
@@ -1286,8 +1348,11 @@ public class Main {
 
                 try {
                     boolean printed = printArea.print();
+
                     if (printed) {
-                        JOptionPane.showMessageDialog(frame, "Marksheet sent to printer successfully!");
+                        JOptionPane.showMessageDialog(
+                            frame, "Marksheet sent to printer successfully!"
+                        );
                     }
                 } catch (java.awt.print.PrinterException ex) {
                     JOptionPane.showMessageDialog(
@@ -1304,6 +1369,7 @@ public class Main {
             resultSearchButton.addActionListener(e -> {
 
                 String roll = resultRollField.getText().trim();
+
                 resultModel.setRowCount(0);
                 resultStudentName.setText("Student: -");
                 resultStudentRoll.setText("Roll Number: -");
@@ -1311,13 +1377,12 @@ public class Main {
                 resultTotals.setText(
                     "Total: 0 / 0     Percentage: 0.00%     Final Result: -"
                 );
+
                 marksheetContent[0] = null;
                 printMarksheetButton.setEnabled(false);
 
                 if (roll.isEmpty()) {
-                    JOptionPane.showMessageDialog(
-                        frame, "Please enter Roll Number!"
-                    );
+                    JOptionPane.showMessageDialog(frame, "Please enter Roll Number!");
                     return;
                 }
 
@@ -1328,19 +1393,17 @@ public class Main {
                     Connection con = DatabaseConnection.getConnection();
                     PreparedStatement studentPs = con.prepareStatement(studentSql)
                 ) {
-
                     studentPs.setString(1, roll);
 
                     try (ResultSet studentRs = studentPs.executeQuery()) {
 
                         if (!studentRs.next()) {
-                            JOptionPane.showMessageDialog(
-                                frame, "Student Not Found!"
-                            );
+                            JOptionPane.showMessageDialog(frame, "Student Not Found!");
                             return;
                         }
 
                         int studentId = studentRs.getInt("id");
+
                         resultStudentName.setText(
                             "Student: " + studentRs.getString("name")
                         );
@@ -1354,7 +1417,9 @@ public class Main {
                         String studentNameForPrint = studentRs.getString("name");
                         String studentRollForPrint = studentRs.getString("roll_number");
                         String studentCourseForPrint = studentRs.getString("course");
+
                         StringBuilder marksheet = new StringBuilder();
+
                         marksheet.append("          STUDENT RESULT MANAGEMENT SYSTEM\n");
                         marksheet.append("                    STUDENT MARKSHEET\n");
                         marksheet.append("------------------------------------------------------------\n");
@@ -1362,8 +1427,10 @@ public class Main {
                         marksheet.append("Roll Number  : ").append(studentRollForPrint).append("\n");
                         marksheet.append("Course       : ").append(studentCourseForPrint).append("\n");
                         marksheet.append("------------------------------------------------------------\n");
-                        marksheet.append(String.format("%-20s %10s %12s %12s\n",
-                            "Subject", "Total", "Obtained", "Percentage"));
+                        marksheet.append(String.format(
+                            "%-20s %10s %12s %12s\n",
+                            "Subject", "Total", "Obtained", "Percentage"
+                        ));
                         marksheet.append("------------------------------------------------------------\n");
 
                         String marksSql = "SELECT subject, total_marks, obtained_marks "
@@ -1381,13 +1448,16 @@ public class Main {
                                 boolean allSubjectsPassed = true;
 
                                 while (marksRs.next()) {
+
                                     String subject = marksRs.getString("subject");
                                     int total = marksRs.getInt("total_marks");
                                     int obtained = marksRs.getInt("obtained_marks");
+
                                     double percentage = (obtained * 100.0) / total;
                                     boolean passed = (obtained * 100L) >= (total * 33L);
 
                                     String status = passed ? "PASS" : "FAIL";
+
                                     resultModel.addRow(new Object[] {
                                         subject,
                                         total,
@@ -1396,8 +1466,10 @@ public class Main {
                                         status
                                     });
 
-                                    marksheet.append(String.format("%-20s %10d %12d %11.2f%%\n",
-                                        subject, total, obtained, percentage));
+                                    marksheet.append(String.format(
+                                        "%-20s %10d %12d %11.2f%%\n",
+                                        subject, total, obtained, percentage
+                                    ));
 
                                     grandTotal += total;
                                     grandObtained += obtained;
@@ -1409,16 +1481,22 @@ public class Main {
                                 }
 
                                 if (subjectCount == 0) {
-                                    resultTotals.setText("No marks have been entered for this student yet.");
+                                    resultTotals.setText(
+                                        "No marks have been entered for this student yet."
+                                    );
+
                                     JOptionPane.showMessageDialog(
-                                        frame, "Student found, but no marks are available yet."
+                                        frame,
+                                        "Student found, but no marks are available yet."
                                     );
                                     return;
                                 }
 
                                 double overallPercentage =
                                     (grandObtained * 100.0) / grandTotal;
-                                String finalResult = allSubjectsPassed ? "PASS" : "FAIL";
+
+                                String finalResult =
+                                    allSubjectsPassed ? "PASS" : "FAIL";
 
                                 resultTotals.setText(
                                     "Total: " + grandObtained + " / " + grandTotal
@@ -1428,15 +1506,26 @@ public class Main {
                                     + "     (Minimum 33% in every subject)"
                                 );
 
-                                marksheet.append("------------------------------------------------------------\n");
-                                marksheet.append("TOTAL         : ").append(grandObtained)
+                                marksheet.append(
+                                    "------------------------------------------------------------\n"
+                                );
+                                marksheet.append("TOTAL         : ")
+                                    .append(grandObtained)
                                     .append(" / ").append(grandTotal).append("\n");
                                 marksheet.append("PERCENTAGE    : ")
-                                    .append(String.format("%.2f%%", overallPercentage)).append("\n");
-                                marksheet.append("FINAL RESULT  : ").append(finalResult).append("\n");
-                                marksheet.append("PASS CRITERIA : Minimum 33% in every subject\n");
-                                marksheet.append("------------------------------------------------------------\n");
-                                marksheet.append("              Generated by Student Result Management System\n");
+                                    .append(String.format("%.2f%%", overallPercentage))
+                                    .append("\n");
+                                marksheet.append("FINAL RESULT  : ")
+                                    .append(finalResult).append("\n");
+                                marksheet.append(
+                                    "PASS CRITERIA : Minimum 33% in every subject\n"
+                                );
+                                marksheet.append(
+                                    "------------------------------------------------------------\n"
+                                );
+                                marksheet.append(
+                                    "              Generated by Student Result Management System\n"
+                                );
 
                                 marksheetContent[0] = marksheet.toString();
                                 printMarksheetButton.setEnabled(true);
@@ -1479,9 +1568,9 @@ public class Main {
                 cardLayout.show(content, "EDIT_STUDENT")
             );
 
-            deleteStudent.addActionListener(e -> {
-                cardLayout.show(content, "DELETE_STUDENT");
-            });
+            deleteStudent.addActionListener(e ->
+                cardLayout.show(content, "DELETE_STUDENT")
+            );
 
             manageMarks.addActionListener(e ->
                 cardLayout.show(content, "MANAGE_MARKS")
@@ -1501,9 +1590,8 @@ public class Main {
             frame.add(content, BorderLayout.CENTER);
 
             frame.setVisible(true);
-            loadDashboardStats.run();
 
+            loadDashboardStats.run();
         });
     }
 }
-
