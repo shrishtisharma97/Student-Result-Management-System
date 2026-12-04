@@ -58,6 +58,29 @@ Update your MySQL username and password in `DatabaseConnection.java` before runn
 6. Make sure MySQL Connector/J is available in the project.
 7. Run `Main.java`.
 
+## 📸 Project Screenshots
+
+### 1. Dashboard
+![Dashboard](Screenshots/1-Dashboard.png)
+
+### 2. Add Student
+![Add Student](Screenshots/2-Add-student.png)
+
+### 3. View Students
+![View Students](Screenshots/3-View-students.png)
+
+### 4. Edit Student
+![Edit Student](Screenshots/4-Edit-student.png)
+
+### 5. Delete Student
+![Delete Student](Screenshots/5-Delete-student.png)
+
+### 6. Manage Marks
+![Manage Marks](Screenshots/6-Manage-marks.png)
+
+### 7. Student Results
+![Student Results](Screenshots/7-Student-result.png)
+
 ## Why I Built This Project
 
 I built this project as part of my Java development learning journey. While working on it, I got practical experience with Java Swing, JDBC, MySQL queries, CRUD operations and connecting a desktop application to a database.
